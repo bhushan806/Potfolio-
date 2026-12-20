@@ -1,55 +1,39 @@
-🚀 Personal Portfolio Website
-This repository contains the source code for my professional portfolio website. It is designed to showcase my journey as an AIML student, my technical skills, and the various projects I've built, including AI-driven logistics solutions and interactive simulations.
+# Bhushan Patil — Personal Portfolio
 
-Live Demo: https://bhushan806.github.io/Portfolio-/
+Static personal site for Bhushan Patil (AI engineer and builder, founder of TruckNet AI). Built with plain HTML, CSS, and minimal vanilla JavaScript so it deploys directly from `main` to GitHub Pages with no build step or package manager required.
 
-🎨 Design & Features
-Modern UI: A clean, dark-themed interface built with a focus on readability and professional aesthetics.
+## Structure
 
-Responsive Design: Fully optimized for all screen sizes, from mobile devices to large desktop monitors.
+- `index.html` — Semantic page markup, SEO/Open Graph tags, case studies, and inline SVG system diagrams
+- `style.css` — 12-column CSS Grid, 8px spacing scale, light-first palette with `prefers-color-scheme: dark` support, and responsive rules (`360px` to `1440px+`)
+- `script.js` — Subtle reduced-motion-safe hero entrance, screenshot slot fallback handling, and active nav section state
+- `assets/profile-speaking.jpg` — Hero portrait photo
+- `assets/favicon.svg` — Site icon
+- `assets/projects/` — Directory for real project screenshots (`trucknet.png`, `fieldpulse.png`, `intelliconstruct.png`, `kisanmitra.png`)
 
-Interactive Elements: Smooth navigation and interactive project cards.
+## Local Preview
 
-Project Showcases: Dedicated sections for major projects like TruckNet India and AgroIndia Game.
+Serve the repository root with any static HTTP server:
 
-🛠️ Built With
-HTML5: For structured and semantic web content.
+```bash
+python -m http.server 8000
+```
 
-CSS3: Custom styling featuring a dark-mode palette and responsive layouts.
+Then open `http://localhost:8000`.
 
-JavaScript: For dynamic interactions and smooth navigation.
+## Editing Content
 
-📂 Project Structure
-Plaintext
-├── index.html        # Main landing page structure
-├── style.css         # Custom styling and layout definitions
-├── script.js        # Interaction logic (if applicable)
-└── assets/           # Images, icons, and media files
-🚀 Getting Started
-To run this project locally, follow these steps:
+All copy lives directly in `index.html`. Edit sections semantically (`#about`, `#work`, `#journey`, `#skills`, `#contact`) without needing a build step.
 
-Clone the repository:
+## Swapping Project Screenshots & CV
 
-Bash
-git clone https://github.com/bhushan806/Portfolio-.git
-Navigate to the directory:
+Save landscape PNG screenshots (16:10 aspect ratio recommended, e.g. `1600×1000`) inside `assets/projects/` with these filenames:
 
-Bash
-cd Portfolio-
-Open the project: Simply open the index.html file in your preferred web browser.
+- `assets/projects/trucknet.png`
+- `assets/projects/fieldpulse.png`
+- `assets/projects/intelliconstruct.png`
+- `assets/projects/kisanmitra.png`
 
-🏆 Key Highlights Featured
-Eureka 2025 Pre-Zonal Winner: Recognition for innovation in AI/ML.
+Then add each added filename (for example `"trucknet.png"`) to `assets/projects/manifest.json`. Keeping unpopulated slots out of `manifest.json` prevents 404 console errors while preserving clean fallback frames until your screenshots are ready.
 
-TruckNet India: A logistics route-optimization prototype using KNN algorithms.
-
-AgroIndia Game: A Java-based simulation demonstrating OOP and team leadership.
-
-📫 Contact
-If you have any questions or would like to collaborate, feel free to reach out:
-
-LinkedIn: Bhushan Patil
-
-Email: pbhushanpatil8@gmail.com
-
-Developed by Bhushan Patil
+To activate the quiet CV link in the footer, place a PDF at `assets/cv.pdf` (or remove the link in `<footer>` in `index.html` if not needed).
