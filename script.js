@@ -4,78 +4,103 @@
     document.body.classList.add('has-anim');
   }
 
-  // Load real project screenshots listed in assets/projects/manifest.json without console 404s
-  const slots = Array.from(document.querySelectorAll('[data-shot-slot]'));
-  if (slots.length > 0) {
-    fetch('assets/projects/manifest.json')
-      .then((res) => (res.ok ? res.json() : { available: [] }))
-      .then((data) => {
-        const available = new Set(Array.isArray(data?.available) ? data.available : []);
-        slots.forEach((slot) => {
-          const img = slot.querySelector('.shot-img');
-          const src = img?.dataset.src;
-          if (!img || !src) return;
+  // Graceful fallback if any project screenshot fails to load
+  document.querySelectorAll('[data-shot-slot]').forEach((slot) => {
+    const img = slot.querySelector('.shot-img');
+    if (!img) return;
 
-          const fileName = src.split('/').pop();
-          if (!available.has(src) && !available.has(fileName)) return;
+    const markLoaded = () => {
+      if (img.naturalWidth > 0) slot.classList.add('has-shot');
+    };
+    const markMissing = () => {
+      slot.classList.remove('has-shot');
+    };
 
-          img.addEventListener(
-            'load',
-            () => {
-              if (img.naturalWidth > 0) slot.classList.add('has-shot');
-            },
-            { once: true }
-          );
-          img.addEventListener(
-            'error',
-            () => {
-              slot.classList.remove('has-shot');
-            },
-            { once: true }
-          );
-          img.src = src;
-        });
-      })
-      .catch(() => {
-        // Fallback stays visible if manifest cannot be read (e.g. file:// protocol)
-      });
-  }
+    if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) {
+      markMissing();
+    } else {
+      img.addEventListener('load', markLoaded, { once: true });
+      img.addEventListener('error', markMissing, { once: true });
+    }
+  });
 
-  // Active section state in sticky nav
+  // Deterministic scroll-position spy for sticky nav links
+  const header = document.querySelector('.site-header');
   const navLinks = Array.from(document.querySelectorAll('.site-nav a'));
   const sections = navLinks
     .map((link) => document.querySelector(link.getAttribute('href')))
     .filter(Boolean);
 
-  if ('IntersectionObserver' in window && sections.length > 0) {
-    const setActive = (id) => {
-      navLinks.forEach((link) => {
-        const active = link.getAttribute('href') === `#${id}`;
-        link.classList.toggle('is-active', active);
-        if (active) {
-          link.setAttribute('aria-current', 'true');
-        } else {
-          link.removeAttribute('aria-current');
-        }
-      });
-    };
+  let lockedUntil = 0;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-        if (visible && visible.target.id) {
-          setActive(visible.target.id);
-        }
-      },
-      {
-        rootMargin: '-20% 0px -65% 0px',
-        threshold: [0.1, 0.25, 0.5]
+  const setActive = (id) => {
+    navLinks.forEach((link) => {
+      const active = Boolean(id) && link.getAttribute('href') === `#${id}`;
+      link.classList.toggle('is-active', active);
+      if (active) {
+        link.setAttribute('aria-current', 'true');
+      } else {
+        link.removeAttribute('aria-current');
       }
-    );
+    });
+  };
 
-    sections.forEach((section) => observer.observe(section));
-  }
+  const updateActiveNav = () => {
+    if (sections.length === 0 || Date.now() < lockedUntil) return;
+
+    const headerHeight = header ? header.getBoundingClientRect().height : 64;
+    const triggerY = headerHeight + Math.min(140, Math.round(window.innerHeight * 0.2));
+    const lastSection = sections[sections.length - 1];
+
+    // Highlight Contact when near bottom of page or Contact is comfortably in view
+    const atBottom =
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80;
+    if (atBottom || lastSection.getBoundingClientRect().top <= window.innerHeight * 0.55) {
+      setActive(lastSection.id);
+      return;
+    }
+
+    // Clear highlight while still in Hero above About
+    if (sections[0].getBoundingClientRect().top > triggerY) {
+      setActive('');
+      return;
+    }
+
+    let currentId = '';
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= triggerY) {
+        currentId = section.id;
+      }
+    }
+    setActive(currentId);
+  };
+
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(() => {
+      updateActiveNav();
+      ticking = false;
+    });
+  };
+
+  navLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      const targetId = link.getAttribute('href')?.slice(1) || '';
+      lockedUntil = Date.now() + 750;
+      setActive(targetId);
+    });
+  });
+
+  // Unlock immediately if user manually scrolls
+  const clearLock = () => {
+    lockedUntil = 0;
+  };
+  window.addEventListener('wheel', clearLock, { passive: true });
+  window.addEventListener('touchstart', clearLock, { passive: true });
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  window.addEventListener('hashchange', updateActiveNav);
+  updateActiveNav();
 })();

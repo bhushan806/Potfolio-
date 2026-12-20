@@ -6,8 +6,7 @@
   <title>Bhushan Patil — AI Engineer &amp; Builder, Founder of TruckNet AI</title>
   <meta name="description" content="Personal portfolio of Bhushan Patil, AI engineer and builder in India and founder of TruckNet AI. Case studies in freight matching, construction telemetry, EPC delivery, and crop forecasting.">
   <meta name="author" content="Bhushan Patil">
-  <meta name="theme-color" content="#F5F4F0" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#111312" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F5F4F0">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
@@ -23,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -48,50 +47,66 @@
           <h1 id="hero-heading" class="hero-name">Bhushan Patil</h1>
           <p class="hero-positioning">AI engineer and builder, founder of TruckNet AI.</p>
           <p class="hero-intro">
-            Based in India, I learn by building real systems end to end—from model pipelines to deployed products in road freight, construction telemetry, EPC engineering, and agriculture.
+            Based in India, I build production AI systems end to end—from model pipelines to deployed products across freight logistics, construction telemetry, EPC engineering, and crop forecasting.
           </p>
 
-          <!-- One memorable visual idea: TruckNet matching corridor schematic -->
+          <!-- Signature Hero Visual: TruckNet Corridor + Commission Comparison -->
           <figure class="hero-schematic">
-            <svg viewBox="0 0 640 200" role="img" aria-labelledby="hero-svg-title hero-svg-desc">
-              <title id="hero-svg-title">TruckNet AI load-matching corridor</title>
-              <desc id="hero-svg-desc">Diagram comparing a 13 to 14 percent broker commission path against TruckNet AI direct shipper-to-operator matching at 2 to 3 percent on accepted loads.</desc>
-              <rect x="0.5" y="0.5" width="639" height="199" rx="2" class="svg-canvas"/>
-              <text x="20" y="28" class="svg-caption">TRUCKNET CORRIDOR SCHEMATIC</text>
-              <text x="620" y="28" text-anchor="end" class="svg-caption-muted">accepted-load commission model</text>
-              <line x1="20" y1="38" x2="620" y2="38" class="svg-rule"/>
+            <svg viewBox="0 0 640 220" role="img" aria-labelledby="hero-svg-title hero-svg-desc">
+              <title id="hero-svg-title">TruckNet AI load-matching corridor and commission comparison</title>
+              <desc id="hero-svg-desc">Shipper loads and truck operators meet at the Mistral-7B and Socket.io Load Matcher, comparing a 13 to 14 percent broker fee bar against a 2 to 3 percent accepted-load match bar.</desc>
+              <defs>
+                <marker id="arrow-hero-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8 5 L 0 8.5 z" class="svg-arrow-slate"/>
+                </marker>
+                <marker id="arrow-hero-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8 5 L 0 8.5 z" class="svg-arrow-accent"/>
+                </marker>
+              </defs>
 
-              <!-- Left input nodes -->
-              <rect x="20" y="54" width="154" height="48" rx="2" class="svg-box"/>
-              <text x="34" y="75" class="svg-label">Shipper load</text>
-              <text x="34" y="92" class="svg-sub">Route, tonnage, window</text>
+              <rect x="0.5" y="0.5" width="639" height="219" rx="2" class="svg-canvas"/>
+              <text x="20" y="26" class="svg-caption">TRUCKNET CORRIDOR SCHEMATIC</text>
+              <text x="620" y="26" text-anchor="end" class="svg-caption-muted">accepted-load commission model</text>
+              <line x1="20" y1="36" x2="620" y2="36" class="svg-rule"/>
 
-              <rect x="20" y="122" width="154" height="48" rx="2" class="svg-box"/>
-              <text x="34" y="143" class="svg-label">Truck operator</text>
-              <text x="34" y="160" class="svg-sub">Available capacity</text>
+              <!-- Input nodes -->
+              <rect x="20" y="54" width="148" height="52" rx="2" class="svg-box"/>
+              <circle cx="34" cy="73" r="3.5" class="svg-dot-accent"/>
+              <text x="45" y="77" class="svg-label">Shipper load</text>
+              <text x="34" y="95" class="svg-sub">Route · tonnage · SLA</text>
+
+              <rect x="20" y="128" width="148" height="52" rx="2" class="svg-box"/>
+              <circle cx="34" cy="147" r="3.5" class="svg-dot-ink"/>
+              <text x="45" y="151" class="svg-label">Truck operator</text>
+              <text x="34" y="169" class="svg-sub">Empty capacity</text>
 
               <!-- Converging connectors -->
-              <path d="M174 78 C210 78, 212 112, 246 112" class="svg-line"/>
-              <path d="M174 146 C210 146, 212 112, 246 112" class="svg-line"/>
+              <path d="M168 80 C198 80, 200 117, 224 117" class="svg-line" marker-end="url(#arrow-hero-slate)"/>
+              <path d="M168 154 C198 154, 200 117, 224 117" class="svg-line" marker-end="url(#arrow-hero-slate)"/>
 
-              <!-- Center matching node -->
-              <rect x="248" y="84" width="154" height="56" rx="2" class="svg-box-accent"/>
-              <text x="325" y="108" text-anchor="middle" class="svg-label-accent">Load Matcher</text>
-              <text x="325" y="126" text-anchor="middle" class="svg-sub">Mistral-7B + Socket.io</text>
+              <!-- Center matcher -->
+              <rect x="228" y="86" width="152" height="62" rx="2" class="svg-box-accent"/>
+              <text x="304" y="112" text-anchor="middle" class="svg-label-accent">Load Matcher</text>
+              <text x="304" y="131" text-anchor="middle" class="svg-sub">Mistral-7B + Socket.io</text>
 
-              <!-- Outgoing comparison lanes -->
-              <path d="M402 104 C428 104, 428 78, 456 78" class="svg-line-dashed"/>
-              <path d="M402 120 C428 120, 428 146, 456 146" class="svg-line-accent"/>
+              <!-- Outgoing connectors -->
+              <path d="M380 107 C402 107, 402 80, 422 80" class="svg-line-dashed" marker-end="url(#arrow-hero-slate)"/>
+              <path d="M380 127 C402 127, 402 154, 422 154" class="svg-line-accent" marker-end="url(#arrow-hero-accent)"/>
 
-              <!-- Upper broker baseline -->
-              <rect x="458" y="54" width="162" height="48" rx="2" class="svg-box-muted"/>
-              <text x="472" y="75" class="svg-sub">Broker intermediary</text>
-              <text x="472" y="92" class="svg-label-muted">13–14% load cut</text>
+              <!-- Commission comparison bars -->
+              <rect x="426" y="54" width="194" height="52" rx="2" class="svg-box-muted"/>
+              <text x="438" y="73" class="svg-sub">Broker chain</text>
+              <text x="608" y="73" text-anchor="end" class="svg-label-muted">13–14%</text>
+              <rect x="438" y="84" width="170" height="8" rx="1" class="svg-bar-track"/>
+              <rect x="438" y="84" width="156" height="8" rx="1" class="svg-bar-muted"/>
 
-              <!-- Lower direct match -->
-              <rect x="458" y="122" width="162" height="48" rx="2" class="svg-box-accent-fill"/>
-              <text x="472" y="143" class="svg-label-accent">Direct match</text>
-              <text x="472" y="160" class="svg-label">2–3% on accepted load</text>
+              <rect x="426" y="128" width="194" height="52" rx="2" class="svg-box-accent-fill"/>
+              <text x="438" y="147" class="svg-label-accent">Direct match</text>
+              <text x="608" y="147" text-anchor="end" class="svg-label-accent">2–3%</text>
+              <rect x="438" y="158" width="170" height="8" rx="1" class="svg-bar-track"/>
+              <rect x="438" y="158" width="34" height="8" rx="1" class="svg-bar-accent"/>
+
+              <text x="20" y="204" class="svg-caption-muted">Proportional commission per matched load: 13–14% intermediary vs. 2–3% direct</text>
             </svg>
           </figure>
         </div>
@@ -119,40 +134,44 @@
           <div class="about-main">
             <div class="prose">
               <p>
-                I learn by building real systems end to end—moving from raw data and model behavior to APIs, databases, and deployed interfaces people can actually use. Alongside running my engineering work, I am pursuing a B.Tech in Artificial Intelligence &amp; Machine Learning at R.C. Patel Institute of Technology (RCPIT) in Shirpur, Maharashtra, graduating in 2028.
+                I learn by shipping real systems end to end—from data pipelines and models to deployed interfaces. Alongside building, I am pursuing a B.Tech in Artificial Intelligence &amp; Machine Learning at R.C. Patel Institute of Technology (RCPIT), Shirpur, graduating in 2028.
               </p>
               <p>
-                Most of my energy goes into TruckNet AI, a logistics platform built for India's road freight market. Small truck operators routinely lose 13–14% of each load to broker commissions while trying to avoid empty runs. TruckNet AI connects shippers directly with truck operators using AI load matching, structured around a 2–3% commission only on matched, accepted loads.
+                My primary focus is TruckNet AI, built for India's road freight market where small truck operators lose 13–14% per load to broker commissions. TruckNet pairs shippers and operators directly, aiming for a 2–3% fee taken only on matched, accepted loads.
               </p>
               <p>
-                I test my systems outside the code editor by putting them in front of operators, engineers, and juries. In 2024 I led a student team to build AgroIndia, an economic simulation game engine in Java. Since then I won the pre-zonal round of the Eureka! IIT Bombay business model competition, presented TruckNet AI at Project Expo 2026 at SDGI Global University, completed the three-month EMERGE 1.0 pre-incubation cohort by AIC-Pinnacle Entrepreneurship Forum, pitched KisanMitra AI at BIOTHON 2026 in Rajkot, and submitted work to the Google Solution Challenge 2026.
+                I validate my engineering in front of operators and technical juries: leading a student team in 2024 on AgroIndia (Java economic simulation), winning the Eureka! IIT Bombay pre-zonal round, presenting at Project Expo 2026 (SDGI Global University) and BIOTHON 2026 (Rajkot), submitting to Google Solution Challenge 2026, and completing the three-month EMERGE 1.0 pre-incubation by AIC-Pinnacle.
               </p>
               <p>
-                Teaching keeps my own fundamentals honest. Since July 2026 I have served as an AI tutor in the AI Future Builders program, running weekly Sunday AI classes for Class 7 students after earlier teaching experience at a coaching institute.
+                Since July 2026, I have taught weekly Sunday AI classes for Class 7 students through AI Future Builders, following earlier teaching experience at a coaching institute.
               </p>
             </div>
 
             <div class="about-block">
               <h3 class="sub-heading">What I'm working on</h3>
               <p class="prose-note">
-                Taking TruckNet AI forward after the EMERGE 1.0 pre-incubation cohort while refining multimodal telemetry and EPC delivery tools across FieldPulse AI and IntelliConstruct AI.
+                Advancing TruckNet AI beyond EMERGE 1.0 pre-incubation while tightening multimodal telemetry and EPC delivery tools across FieldPulse AI and IntelliConstruct AI.
               </p>
             </div>
 
             <div class="about-block">
               <h3 class="sub-heading">How I work</h3>
-              <ol class="principles-list">
+              <ol class="principles-grid">
                 <li>
-                  <strong>Ship it live.</strong> Put models behind real deployment targets, WebSockets, and client workflows instead of leaving work inside notebooks.
+                  <strong>Ship it live</strong>
+                  <span>Put models behind real deployments and WebSocket workflows rather than stopping at notebooks.</span>
                 </li>
                 <li>
-                  <strong>Measure latency.</strong> Find where real-time queues stall and cut bottlenecks down—such as bringing FieldPulse's review queue from about 3.2s to under 300ms.
+                  <strong>Measure latency</strong>
+                  <span>Profile bottlenecks directly—cutting FieldPulse's review queue from ~3.2s to under 300ms.</span>
                 </li>
                 <li>
-                  <strong>Keep a human in the loop.</strong> Auto-approve high-confidence predictions (80%+) and route middle-confidence cases (40–79%) straight to human review.
+                  <strong>Human in the loop</strong>
+                  <span>Auto-approve 80%+ predictions while routing 40–79% cases straight to human triage.</span>
                 </li>
                 <li>
-                  <strong>Leave an auditable trail.</strong> Pair AI predictions with explicit data contracts, role-based access, and tamper-evident records like SHA-256 hash-chained ledgers.
+                  <strong>Verifiable trail</strong>
+                  <span>Back AI decisions with RBAC, schema migrations, and SHA-256 hash-chained audit ledgers.</span>
                 </li>
               </ol>
             </div>
@@ -167,19 +186,19 @@
               </div>
               <div class="fact-row">
                 <dt>Education</dt>
-                <dd>B.Tech in Artificial Intelligence &amp; Machine Learning, RCPIT (graduating 2028)</dd>
+                <dd>B.Tech in AI &amp; ML, RCPIT Shirpur (2028)</dd>
               </div>
               <div class="fact-row">
                 <dt>Current focus</dt>
-                <dd>Founder, TruckNet AI (EMERGE 1.0, AIC-Pinnacle Entrepreneurship Forum)</dd>
+                <dd>Founder, TruckNet AI (EMERGE 1.0, AIC-Pinnacle)</dd>
               </div>
               <div class="fact-row">
                 <dt>Teaching</dt>
-                <dd>AI Future Builders tutor (weekly Sunday AI classes for Class 7, since July 2026); earlier coaching institute tutor</dd>
+                <dd>AI Future Builders tutor (Sundays, since Jul 2026); earlier coaching tutor</dd>
               </div>
               <div class="fact-row">
                 <dt>Early lead</dt>
-                <dd>AgroIndia economic simulation game engine in Java (2024)</dd>
+                <dd>AgroIndia Java simulation engine (2024)</dd>
               </div>
             </dl>
           </aside>
@@ -198,7 +217,7 @@
             <header class="case-header">
               <div>
                 <h3 class="case-title">TruckNet AI <span class="case-role">— Founder project</span></h3>
-                <p class="case-outcome">Direct shipper-to-operator load matching targeting 2–3% commission on accepted loads instead of 13–14% broker fees.</p>
+                <p class="case-outcome">Direct load matching targeting 2–3% accepted-load commission instead of 13–14% broker fees.</p>
               </div>
               <div class="case-links">
                 <a class="link-arrow" href="https://truck-net-ai-web.vercel.app" target="_blank" rel="noopener noreferrer">
@@ -212,93 +231,125 @@
 
             <div class="grid-12 case-body">
               <div class="case-narrative">
+                <dl class="metric-strip">
+                  <div>
+                    <dt>Broker fee</dt>
+                    <dd>13–14%</dd>
+                  </div>
+                  <div>
+                    <dt>Target match fee</dt>
+                    <dd class="metric-accent">2–3%</dd>
+                  </div>
+                  <div>
+                    <dt>Hosting</dt>
+                    <dd>Vercel + Render</dd>
+                  </div>
+                </dl>
+
                 <div class="case-section">
                   <h4>The problem</h4>
                   <p>
-                    Small truck operators in India's road freight market routinely lose 13–14% of each load to broker commissions, eroding thin trip margins while shippers still deal with fragmented vehicle availability.
+                    Small truck operators lose 13–14% of each load to broker commissions while shippers face fragmented vehicle availability.
                   </p>
                 </div>
 
                 <div class="case-section">
                   <h4>Key decisions and trade-offs</h4>
                   <p>
-                    Charging a 2–3% commission only when a load is matched and accepted aligns platform revenue with real trips instead of upfront listing fees. Separating the Node.js and Socket.io dispatch layer from the FastAPI and Mistral-7B inference service keeps real-time load status updates responsive while scaling frontend delivery on Vercel and backend services on Render.
+                    Charging 2–3% only on matched, accepted loads ties revenue to completed trips. Splitting Node.js/Socket.io dispatch from FastAPI/Mistral-7B inference keeps live updates responsive across Vercel and Render.
                   </p>
                 </div>
 
                 <div class="case-section">
-                  <h4>Concrete facts</h4>
+                  <h4>Highlights</h4>
                   <ul class="fact-bullets">
-                    <li>Addresses 13–14% broker commission with a 2–3% target fee only on matched, accepted loads.</li>
-                    <li>Deployed across Vercel and Render with real-time Socket.io load state updates.</li>
-                    <li>Presented at Project Expo 2026 (SDGI Global University) and Eureka! IIT Bombay, and selected for the 3-month EMERGE 1.0 pre-incubation by AIC-Pinnacle.</li>
+                    <li>Real-time load matching and state updates via Socket.io.</li>
+                    <li>Presented at Project Expo 2026 and Eureka! IIT Bombay; 3-month EMERGE 1.0 pre-incubation.</li>
                   </ul>
                 </div>
 
                 <div class="case-section">
                   <h4>Stack</h4>
-                  <p class="stack-line">Next.js 14 · Node.js · FastAPI · MongoDB Atlas · Mistral-7B · Socket.io · Vercel · Render</p>
+                  <ul class="stack-tags">
+                    <li>Next.js 14</li><li>Node.js</li><li>FastAPI</li><li>MongoDB Atlas</li><li>Mistral-7B</li><li>Socket.io</li><li>Vercel</li><li>Render</li>
+                  </ul>
                 </div>
               </div>
 
               <div class="case-visuals">
                 <figure class="diagram-frame">
-                  <svg viewBox="0 0 600 228" role="img" aria-labelledby="svg-trucknet-title svg-trucknet-desc">
-                    <title id="svg-trucknet-title">TruckNet AI system architecture</title>
-                    <desc id="svg-trucknet-desc">Next.js 14 client on Vercel connects over Socket.io and HTTP to Node.js and FastAPI with Mistral-7B on Render, persisting loads and accepted matches in MongoDB Atlas.</desc>
-                    <rect x="0.5" y="0.5" width="599" height="227" rx="2" class="svg-canvas"/>
+                  <svg viewBox="0 0 600 248" role="img" aria-labelledby="svg-trucknet-title svg-trucknet-desc">
+                    <title id="svg-trucknet-title">TruckNet AI deployment and matching architecture</title>
+                    <desc id="svg-trucknet-desc">Three deployment lanes showing Vercel Next.js 14 client, Render Node.js Socket.io dispatch and FastAPI Mistral-7B matcher, and MongoDB Atlas with accepted match trigger.</desc>
+                    <defs>
+                      <marker id="arrow-tn-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1.5 L 8 5 L 0 8.5 z" class="svg-arrow-slate"/>
+                      </marker>
+                      <marker id="arrow-tn-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1.5 L 8 5 L 0 8.5 z" class="svg-arrow-accent"/>
+                      </marker>
+                    </defs>
+                    <rect x="0.5" y="0.5" width="599" height="247" rx="2" class="svg-canvas"/>
                     <text x="18" y="26" class="svg-caption">HOW IT WORKS · TRUCKNET AI</text>
                     <line x1="18" y1="36" x2="582" y2="36" class="svg-rule"/>
 
-                    <!-- Column 1 -->
-                    <rect x="20" y="54" width="150" height="56" rx="2" class="svg-box"/>
-                    <text x="34" y="77" class="svg-label">Next.js 14 Web</text>
-                    <text x="34" y="95" class="svg-sub">Vercel · Shippers &amp; fleets</text>
+                    <!-- Deployment lane headers -->
+                    <text x="95" y="54" text-anchor="middle" class="svg-caption-muted">VERCEL EDGE</text>
+                    <text x="300" y="54" text-anchor="middle" class="svg-caption-muted">RENDER SERVICES</text>
+                    <text x="505" y="54" text-anchor="middle" class="svg-caption-muted">PERSISTENCE &amp; SETTLEMENT</text>
+                    <line x1="196" y1="44" x2="196" y2="230" class="svg-lane-divider"/>
+                    <line x1="404" y1="44" x2="404" y2="230" class="svg-lane-divider"/>
 
-                    <rect x="20" y="142" width="150" height="56" rx="2" class="svg-box"/>
-                    <text x="34" y="165" class="svg-label">Socket.io Events</text>
-                    <text x="34" y="183" class="svg-sub">Live load &amp; bid updates</text>
+                    <!-- Column 1 -->
+                    <rect x="20" y="70" width="150" height="58" rx="2" class="svg-box"/>
+                    <text x="32" y="94" class="svg-label">Next.js 14 Web</text>
+                    <text x="32" y="113" class="svg-sub">Shippers &amp; operators</text>
+
+                    <rect x="20" y="160" width="150" height="58" rx="2" class="svg-box"/>
+                    <text x="32" y="184" class="svg-label">Live Socket Feed</text>
+                    <text x="32" y="203" class="svg-sub">Bid &amp; trip state</text>
 
                     <!-- Column 2 -->
-                    <rect x="225" y="54" width="150" height="56" rx="2" class="svg-box"/>
-                    <text x="239" y="77" class="svg-label">Node.js Service</text>
-                    <text x="239" y="95" class="svg-sub">Render · Dispatch &amp; API</text>
+                    <rect x="222" y="70" width="156" height="58" rx="2" class="svg-box"/>
+                    <text x="234" y="94" class="svg-label">Node.js + Socket.io</text>
+                    <text x="234" y="113" class="svg-sub">Auth &amp; real-time dispatch</text>
 
-                    <rect x="225" y="142" width="150" height="56" rx="2" class="svg-box-accent"/>
-                    <text x="239" y="165" class="svg-label-accent">FastAPI + Mistral-7B</text>
-                    <text x="239" y="183" class="svg-sub">Render · Load matching</text>
+                    <rect x="222" y="160" width="156" height="58" rx="2" class="svg-box-accent"/>
+                    <text x="234" y="184" class="svg-label-accent">FastAPI + Mistral-7B</text>
+                    <text x="234" y="203" class="svg-sub">Load-to-truck matching</text>
 
                     <!-- Column 3 -->
-                    <rect x="430" y="54" width="150" height="56" rx="2" class="svg-box"/>
-                    <text x="444" y="77" class="svg-label">MongoDB Atlas</text>
-                    <text x="444" y="95" class="svg-sub">Loads, trucks, match log</text>
+                    <rect x="428" y="70" width="154" height="58" rx="2" class="svg-box"/>
+                    <text x="440" y="94" class="svg-label">MongoDB Atlas</text>
+                    <text x="440" y="113" class="svg-sub">Loads, fleets, history</text>
 
-                    <rect x="430" y="142" width="150" height="56" rx="2" class="svg-box-accent-fill"/>
-                    <text x="444" y="165" class="svg-label-accent">Accepted Match</text>
-                    <text x="444" y="183" class="svg-label">2–3% fee triggered</text>
+                    <rect x="428" y="160" width="154" height="58" rx="2" class="svg-box-accent-fill"/>
+                    <text x="440" y="184" class="svg-label-accent">Accepted Match</text>
+                    <text x="440" y="203" class="svg-label">2–3% fee triggered</text>
 
-                    <!-- Connectors -->
-                    <line x1="170" y1="82" x2="225" y2="82" class="svg-line"/>
-                    <line x1="170" y1="170" x2="225" y2="170" class="svg-line"/>
-                    <line x1="95" y1="110" x2="95" y2="142" class="svg-line-dashed"/>
-                    <line x1="300" y1="110" x2="300" y2="142" class="svg-line-accent"/>
-                    <line x1="375" y1="82" x2="430" y2="82" class="svg-line"/>
-                    <line x1="375" y1="170" x2="430" y2="170" class="svg-line-accent"/>
+                    <!-- Directed connectors -->
+                    <line x1="170" y1="99" x2="218" y2="99" class="svg-line" marker-end="url(#arrow-tn-slate)"/>
+                    <line x1="222" y1="189" x2="174" y2="189" class="svg-line-dashed" marker-end="url(#arrow-tn-slate)"/>
+                    <line x1="95" y1="158" x2="95" y2="132" class="svg-line-dashed" marker-end="url(#arrow-tn-slate)"/>
+                    <line x1="300" y1="128" x2="300" y2="156" class="svg-line-accent" marker-end="url(#arrow-tn-accent)"/>
+                    <line x1="378" y1="99" x2="424" y2="99" class="svg-line" marker-end="url(#arrow-tn-slate)"/>
+                    <line x1="378" y1="189" x2="424" y2="189" class="svg-line-accent" marker-end="url(#arrow-tn-accent)"/>
                   </svg>
-                  <figcaption>Architecture: split Node.js/Socket.io dispatch and FastAPI/Mistral-7B matching backed by MongoDB Atlas.</figcaption>
+                  <figcaption>Architecture: split Node.js/Socket.io dispatch and FastAPI/Mistral-7B matching across Vercel, Render, and MongoDB Atlas.</figcaption>
                 </figure>
 
-                <figure class="shot-frame" data-shot-slot>
+                <figure class="shot-frame has-shot" data-shot-slot>
                   <img
                     class="shot-img"
-                    data-src="assets/projects/trucknet.png"
+                    src="assets/projects/trucknet.jpg"
                     alt="Screenshot of the TruckNet AI web application"
-                    width="1600"
-                    height="1000"
+                    width="1872"
+                    height="897"
+                    loading="lazy"
                   >
                   <div class="shot-fallback">
                     <span class="shot-fallback-title">Screenshot slot — TruckNet AI</span>
-                    <span class="shot-fallback-path">Add PNG at <code>assets/projects/trucknet.png</code></span>
+                    <span class="shot-fallback-path">Add image at <code>assets/projects/trucknet.jpg</code></span>
                   </div>
                 </figure>
               </div>
@@ -310,7 +361,7 @@
             <header class="case-header">
               <div>
                 <h3 class="case-title">FieldPulse AI</h3>
-                <p class="case-outcome">Multimodal construction progress tracking with confidence-tiered human review under 300ms and a SHA-256 hash-chained ledger.</p>
+                <p class="case-outcome">Multimodal construction tracking with confidence-tiered review under 300ms and a SHA-256 hash-chained ledger.</p>
               </div>
               <div class="case-links">
                 <a class="link-arrow" href="https://github.com/bhushan806/FieldPulse-AI" target="_blank" rel="noopener noreferrer">
@@ -321,93 +372,138 @@
 
             <div class="grid-12 case-body">
               <div class="case-narrative">
+                <dl class="metric-strip">
+                  <div>
+                    <dt>Review latency</dt>
+                    <dd class="metric-accent">3.2s → &lt;300ms</dd>
+                  </div>
+                  <div>
+                    <dt>Auto-approve</dt>
+                    <dd>80%+ score</dd>
+                  </div>
+                  <div>
+                    <dt>Human queue</dt>
+                    <dd>40–79% score</dd>
+                  </div>
+                </dl>
+
                 <div class="case-section">
                   <h4>The problem</h4>
                   <p>
-                    Construction field teams capture progress through photos and voice notes on unstable connections, leaving project trackers with unstructured evidence that is slow to verify manually and risky to approve blindly.
+                    Construction sites log photos and voice notes on patchy connections, making manual checks slow and blind automation risky.
                   </p>
                 </div>
 
                 <div class="case-section">
                   <h4>Key decisions and trade-offs</h4>
                   <p>
-                    Instead of forcing every prediction into binary pass/fail automation, FieldPulse splits confidence into tiers: updates scoring 80%+ are auto-approved, while 40–79% cases enter a human review queue. Adding a SHA-256 hash-chained audit ledger increases write structure on every logged event, so optimizing the review query path was necessary to keep triage snappy under real usage.
+                    Confidence thresholds route 80%+ updates to auto-approval and 40–79% updates to human review. Adding a SHA-256 hash-chained ledger enforces audit integrity while queue tuning cut review latency from ~3.2s to under 300ms.
                   </p>
                 </div>
 
                 <div class="case-section">
-                  <h4>Concrete facts</h4>
+                  <h4>Highlights</h4>
                   <ul class="fact-bullets">
-                    <li>Matches site photos and voice notes to tasks using CLIP, faster-whisper, and Mistral-7B.</li>
-                    <li>Confidence routing: 80%+ auto-approved; 40–79% routed to a human review queue.</li>
-                    <li>Review queue latency reduced from about 3.2s to under 300ms.</li>
-                    <li>Backed by a SHA-256 hash-chained audit ledger and an offline-first PWA synced over WebSockets.</li>
+                    <li>CLIP (photos) + faster-whisper (voice) + Mistral-7B task matching.</li>
+                    <li>Offline-first PWA with WebSockets and hash-chained MongoDB Atlas audit trail.</li>
                   </ul>
                 </div>
 
                 <div class="case-section">
                   <h4>Stack</h4>
-                  <p class="stack-line">FastAPI · Next.js 14 · TypeScript · CLIP · faster-whisper · Mistral-7B · MongoDB Atlas · Docker</p>
+                  <ul class="stack-tags">
+                    <li>FastAPI</li><li>Next.js 14</li><li>TypeScript</li><li>CLIP</li><li>faster-whisper</li><li>Mistral-7B</li><li>MongoDB Atlas</li><li>Docker</li>
+                  </ul>
                 </div>
               </div>
 
               <div class="case-visuals">
                 <figure class="diagram-frame">
-                  <svg viewBox="0 0 600 248" role="img" aria-labelledby="svg-fieldpulse-title svg-fieldpulse-desc">
-                    <title id="svg-fieldpulse-title">FieldPulse AI confidence routing and ledger flow</title>
-                    <desc id="svg-fieldpulse-desc">Offline-first PWA sends site photos and voice notes via WebSockets to FastAPI running CLIP, faster-whisper, and Mistral-7B, routing 80 percent or higher to auto-approval, 40 to 79 percent to human review under 300 milliseconds, and recording events in a SHA-256 hash-chained audit ledger.</desc>
-                    <rect x="0.5" y="0.5" width="599" height="247" rx="2" class="svg-canvas"/>
+                  <svg viewBox="0 0 600 278" role="img" aria-labelledby="svg-fieldpulse-title svg-fieldpulse-desc">
+                    <title id="svg-fieldpulse-title">FieldPulse AI confidence routing, latency reduction, and hash ledger</title>
+                    <desc id="svg-fieldpulse-desc">Offline PWA sends photos and voice notes to FastAPI running CLIP, faster-whisper, and Mistral-7B. A confidence spectrum splits 80 percent and above to auto-approval and 40 to 79 percent to a human review queue whose latency dropped from 3.2 seconds to under 300 milliseconds, feeding a SHA-256 hash-chained ledger.</desc>
+                    <defs>
+                      <marker id="arrow-fp-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1.5 L 8 5 L 0 8.5 z" class="svg-arrow-slate"/>
+                      </marker>
+                      <marker id="arrow-fp-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1.5 L 8 5 L 0 8.5 z" class="svg-arrow-accent"/>
+                      </marker>
+                    </defs>
+
+                    <rect x="0.5" y="0.5" width="599" height="277" rx="2" class="svg-canvas"/>
                     <text x="18" y="26" class="svg-caption">HOW IT WORKS · FIELDPULSE AI</text>
+                    <text x="582" y="26" text-anchor="end" class="svg-caption-muted">confidence routing &amp; SHA-256 ledger</text>
                     <line x1="18" y1="36" x2="582" y2="36" class="svg-rule"/>
 
-                    <!-- Input -->
-                    <rect x="20" y="76" width="134" height="98" rx="2" class="svg-box"/>
-                    <text x="32" y="102" class="svg-label">Offline PWA</text>
-                    <text x="32" y="122" class="svg-sub">Site photos</text>
-                    <text x="32" y="139" class="svg-sub">Voice notes</text>
-                    <text x="32" y="158" class="svg-sub">WebSocket sync</text>
+                    <!-- Offline PWA Input -->
+                    <rect x="18" y="54" width="134" height="114" rx="2" class="svg-box"/>
+                    <text x="30" y="76" class="svg-label">Offline PWA</text>
+                    <!-- Photo icon -->
+                    <rect x="30" y="88" width="14" height="11" rx="1" fill="none" stroke="currentColor" class="svg-icon-stroke"/>
+                    <text x="50" y="98" class="svg-sub">Site photos</text>
+                    <!-- Voice wave glyph -->
+                    <path d="M31 117 v4 M35 114 v10 M39 116 v6 M43 115 v8" class="svg-line-accent"/>
+                    <text x="50" y="122" class="svg-sub">Voice notes</text>
+                    <text x="30" y="152" class="svg-caption-muted">WebSocket sync</text>
 
                     <!-- Pipeline -->
-                    <rect x="188" y="76" width="160" height="98" rx="2" class="svg-box"/>
-                    <text x="200" y="102" class="svg-label">FastAPI Pipeline</text>
-                    <text x="200" y="122" class="svg-sub">CLIP (site imagery)</text>
-                    <text x="200" y="139" class="svg-sub">faster-whisper (voice)</text>
-                    <text x="200" y="156" class="svg-sub">Mistral-7B (task match)</text>
+                    <rect x="182" y="54" width="152" height="114" rx="2" class="svg-box"/>
+                    <text x="194" y="76" class="svg-label">FastAPI Pipeline</text>
+                    <text x="194" y="98" class="svg-sub">CLIP · image match</text>
+                    <text x="194" y="120" class="svg-sub">faster-whisper · ASR</text>
+                    <text x="194" y="142" class="svg-sub">Mistral-7B · task score</text>
 
-                    <!-- Confidence branches -->
-                    <rect x="386" y="48" width="194" height="50" rx="2" class="svg-box-accent-fill"/>
-                    <text x="400" y="69" class="svg-label-accent">80%+ Confidence</text>
-                    <text x="400" y="86" class="svg-label">Auto-approved progress</text>
+                    <!-- Confidence routing branches + latency bar -->
+                    <rect x="368" y="54" width="214" height="46" rx="2" class="svg-box-accent-fill"/>
+                    <text x="380" y="74" class="svg-label-accent">80%+ Score</text>
+                    <text x="570" y="74" text-anchor="end" class="svg-label">Auto-approved</text>
+                    <rect x="380" y="84" width="190" height="6" rx="1" class="svg-bar-track"/>
+                    <rect x="520" y="84" width="50" height="6" rx="1" class="svg-bar-accent"/>
 
-                    <rect x="386" y="110" width="194" height="50" rx="2" class="svg-box-accent"/>
-                    <text x="400" y="131" class="svg-label-accent">40–79% Confidence</text>
-                    <text x="400" y="148" class="svg-sub">Human review (&lt;300ms)</text>
+                    <rect x="368" y="112" width="214" height="68" rx="2" class="svg-box-accent"/>
+                    <text x="380" y="132" class="svg-label-accent">40–79% Human Queue</text>
+                    <text x="380" y="151" class="svg-sub">Before: 3.2s</text>
+                    <rect x="470" y="143" width="100" height="7" rx="1" class="svg-bar-muted"/>
+                    <text x="380" y="169" class="svg-label">Now: &lt;300ms</text>
+                    <rect x="470" y="161" width="12" height="7" rx="1" class="svg-bar-accent"/>
 
-                    <rect x="386" y="176" width="194" height="50" rx="2" class="svg-box"/>
-                    <text x="400" y="197" class="svg-label">SHA-256 Audit Ledger</text>
-                    <text x="400" y="214" class="svg-sub">Hash-chained in MongoDB</text>
+                    <!-- Bottom SHA-256 Hash Chain Strip -->
+                    <rect x="18" y="196" width="564" height="64" rx="2" class="svg-box"/>
+                    <text x="30" y="216" class="svg-caption">SHA-256 HASH-CHAINED AUDIT LEDGER (MONGODB ATLAS)</text>
+
+                    <rect x="30" y="226" width="142" height="24" rx="2" class="svg-box-muted"/>
+                    <text x="101" y="242" text-anchor="middle" class="svg-sub">Block n-1 · 0x7f3a…</text>
+                    <line x1="172" y1="238" x2="216" y2="238" class="svg-line-accent" marker-end="url(#arrow-fp-accent)"/>
+
+                    <rect x="220" y="226" width="142" height="24" rx="2" class="svg-box-accent"/>
+                    <text x="291" y="242" text-anchor="middle" class="svg-label-accent">Block n · prev + event</text>
+                    <line x1="362" y1="238" x2="406" y2="238" class="svg-line-accent" marker-end="url(#arrow-fp-accent)"/>
+
+                    <rect x="410" y="226" width="158" height="24" rx="2" class="svg-box-accent-fill"/>
+                    <text x="489" y="242" text-anchor="middle" class="svg-label">Block n+1 · verified</text>
 
                     <!-- Connectors -->
-                    <line x1="154" y1="125" x2="188" y2="125" class="svg-line"/>
-                    <path d="M348 110 C366 110, 366 73, 386 73" class="svg-line-accent"/>
-                    <line x1="348" y1="135" x2="386" y2="135" class="svg-line-accent"/>
-                    <line x1="483" y1="98" x2="483" y2="110" class="svg-line-dashed"/>
-                    <line x1="483" y1="160" x2="483" y2="176" class="svg-line"/>
+                    <line x1="152" y1="111" x2="178" y2="111" class="svg-line" marker-end="url(#arrow-fp-slate)"/>
+                    <path d="M334 98 C350 98, 350 77, 364 77" class="svg-line-accent" marker-end="url(#arrow-fp-accent)"/>
+                    <path d="M334 126 C350 126, 350 144, 364 144" class="svg-line-accent" marker-end="url(#arrow-fp-accent)"/>
+                    <line x1="475" y1="180" x2="475" y2="192" class="svg-line" marker-end="url(#arrow-fp-slate)"/>
                   </svg>
-                  <figcaption>Architecture: multimodal matching with confidence thresholds separating autonomous updates from fast human review and tamper-evident logging.</figcaption>
+                  <figcaption>Pipeline: multimodal confidence thresholds, triage latency reduction (3.2s to &lt;300ms), and SHA-256 hash-chained logging.</figcaption>
                 </figure>
 
-                <figure class="shot-frame" data-shot-slot>
+                <figure class="shot-frame has-shot" data-shot-slot>
                   <img
                     class="shot-img"
-                    data-src="assets/projects/fieldpulse.png"
+                    src="assets/projects/fieldpulse.jpg"
                     alt="Screenshot of the FieldPulse AI application"
-                    width="1600"
-                    height="1000"
+                    width="1915"
+                    height="796"
+                    loading="lazy"
                   >
                   <div class="shot-fallback">
                     <span class="shot-fallback-title">Screenshot slot — FieldPulse AI</span>
-                    <span class="shot-fallback-path">Add PNG at <code>assets/projects/fieldpulse.png</code></span>
+                    <span class="shot-fallback-path">Add image at <code>assets/projects/fieldpulse.jpg</code></span>
                   </div>
                 </figure>
               </div>
@@ -419,7 +515,7 @@
             <header class="case-header">
               <div>
                 <h3 class="case-title">IntelliConstruct AI</h3>
-                <p class="case-outcome">AI delivery platform for data-centre EPC projects uniting schedule tracking, risk detection, RFIs, change orders, and RAG chat.</p>
+                <p class="case-outcome">EPC delivery platform for data-centre builds uniting schedule tracking, risk detection, RFIs, change orders, and RAG chat.</p>
               </div>
               <div class="case-links">
                 <a class="link-arrow" href="https://github.com/bhushan806/IntelliConstruct-AI" target="_blank" rel="noopener noreferrer">
@@ -433,95 +529,113 @@
                 <div class="case-section">
                   <h4>The problem</h4>
                   <p>
-                    Data-centre EPC project delivery spans engineering schedules, RFIs, change orders, and technical documentation across multiple teams, making planned-vs-actual slippage and downstream delivery risk hard to spot early.
+                    Data-centre EPC schedules, RFIs, change orders, and specs sit across disconnected tools, hiding planned-vs-actual slippage until delays compound.
                   </p>
                 </div>
 
                 <div class="case-section">
                   <h4>Key decisions and trade-offs</h4>
                   <p>
-                    Keeping structured planned-vs-actual tables, RFIs, and change orders inside PostgreSQL (managed via Alembic migrations) alongside document intelligence and RAG chat prevents LLM retrieval from replacing deterministic schedule state. Enforcing RBAC and JWT checks inside FastAPI keeps multi-stakeholder permissions explicit across containerized services.
+                    Storing structured schedule state in PostgreSQL (with Alembic migrations) alongside document RAG keeps milestone numbers deterministic. Enforcing RBAC and JWT checks at FastAPI separates multi-team permissions cleanly.
                   </p>
                 </div>
 
                 <div class="case-section">
-                  <h4>Concrete facts</h4>
+                  <h4>Highlights</h4>
                   <ul class="fact-bullets">
-                    <li>Implements planned-vs-actual tracking alongside automated delay and risk detection.</li>
-                    <li>Handles document intelligence, RFIs, change orders, and RAG chat in one workspace.</li>
-                    <li>Secured with RBAC/JWT and packaged with Docker Compose and Alembic database migrations.</li>
+                    <li>Planned-vs-actual tracking with delay and risk detection.</li>
+                    <li>Document intelligence, RFIs, change orders, RAG chat, and Docker Compose setup.</li>
                   </ul>
                 </div>
 
                 <div class="case-section">
                   <h4>Stack</h4>
-                  <p class="stack-line">Next.js · TypeScript · Tailwind · FastAPI · PostgreSQL · Alembic · Docker Compose</p>
+                  <ul class="stack-tags">
+                    <li>Next.js</li><li>TypeScript</li><li>Tailwind</li><li>FastAPI</li><li>PostgreSQL</li><li>Alembic</li><li>Docker Compose</li>
+                  </ul>
                 </div>
               </div>
 
               <div class="case-visuals">
                 <figure class="diagram-frame">
-                  <svg viewBox="0 0 600 228" role="img" aria-labelledby="svg-intelli-title svg-intelli-desc">
-                    <title id="svg-intelli-title">IntelliConstruct AI EPC workflow architecture</title>
-                    <desc id="svg-intelli-desc">EPC schedules, RFIs, change orders, and engineering documents enter a FastAPI backend with RBAC and JWT enforcement powering delay detection, document intelligence, and RAG chat backed by PostgreSQL with Alembic and a Next.js TypeScript client.</desc>
-                    <rect x="0.5" y="0.5" width="599" height="227" rx="2" class="svg-canvas"/>
+                  <svg viewBox="0 0 600 236" role="img" aria-labelledby="svg-intelli-title svg-intelli-desc">
+                    <title id="svg-intelli-title">IntelliConstruct AI EPC control plane</title>
+                    <desc id="svg-intelli-desc">Schedules, RFIs, change orders, and engineering documents enter a FastAPI RBAC and JWT boundary routing structured EPC state to PostgreSQL with Alembic and unstructured specs to RAG intelligence, feeding the Next.js TypeScript workspace.</desc>
+                    <defs>
+                      <marker id="arrow-ic-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1.5 L 8 5 L 0 8.5 z" class="svg-arrow-slate"/>
+                      </marker>
+                      <marker id="arrow-ic-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1.5 L 8 5 L 0 8.5 z" class="svg-arrow-accent"/>
+                      </marker>
+                    </defs>
+                    <rect x="0.5" y="0.5" width="599" height="235" rx="2" class="svg-canvas"/>
                     <text x="18" y="26" class="svg-caption">HOW IT WORKS · INTELLICONSTRUCT AI</text>
+                    <text x="582" y="26" text-anchor="end" class="svg-caption-muted">Docker Compose · RBAC / JWT</text>
                     <line x1="18" y1="36" x2="582" y2="36" class="svg-rule"/>
 
-                    <!-- Left inputs -->
-                    <rect x="18" y="52" width="156" height="44" rx="2" class="svg-box"/>
-                    <text x="30" y="71" class="svg-label">Planned vs. Actual</text>
-                    <text x="30" y="87" class="svg-sub">EPC milestones</text>
+                    <!-- Inputs -->
+                    <rect x="18" y="54" width="154" height="46" rx="2" class="svg-box"/>
+                    <text x="30" y="74" class="svg-label">Planned vs. Actual</text>
+                    <text x="30" y="90" class="svg-sub">EPC milestone schedules</text>
 
-                    <rect x="18" y="106" width="156" height="44" rx="2" class="svg-box"/>
-                    <text x="30" y="125" class="svg-label">RFIs &amp; Change Orders</text>
-                    <text x="30" y="141" class="svg-sub">Site &amp; vendor logs</text>
+                    <rect x="18" y="110" width="154" height="46" rx="2" class="svg-box"/>
+                    <text x="30" y="130" class="svg-label">RFIs &amp; Change Orders</text>
+                    <text x="30" y="146" class="svg-sub">Engineering &amp; site logs</text>
 
-                    <rect x="18" y="160" width="156" height="44" rx="2" class="svg-box"/>
-                    <text x="30" y="179" class="svg-label">Project Documents</text>
-                    <text x="30" y="195" class="svg-sub">Specs &amp; contracts</text>
+                    <rect x="18" y="166" width="154" height="46" rx="2" class="svg-box"/>
+                    <text x="30" y="186" class="svg-label">Project Documents</text>
+                    <text x="30" y="202" class="svg-sub">Submittals &amp; contracts</text>
 
-                    <!-- Center FastAPI boundary -->
-                    <rect x="210" y="52" width="176" height="152" rx="2" class="svg-box-accent"/>
-                    <text x="298" y="75" text-anchor="middle" class="svg-label-accent">FastAPI · RBAC / JWT</text>
-                    <line x1="224" y1="86" x2="372" y2="86" class="svg-rule"/>
-                    <text x="226" y="108" class="svg-label">Delay &amp; Risk Detection</text>
-                    <text x="226" y="134" class="svg-label">Document Intelligence</text>
-                    <text x="226" y="160" class="svg-label">RAG Retrieval &amp; Chat</text>
-                    <text x="226" y="186" class="svg-sub">Docker Compose service</text>
+                    <!-- RBAC / FastAPI Control Gate -->
+                    <rect x="212" y="54" width="174" height="158" rx="2" class="svg-box-accent"/>
+                    <rect x="226" y="65" width="10" height="8" rx="1" fill="none" class="svg-icon-accent"/>
+                    <path d="M228 65 v-3 a3 3 0 0 1 6 0 v3" fill="none" class="svg-icon-accent"/>
+                    <text x="242" y="73" class="svg-label-accent">FastAPI · RBAC / JWT</text>
+                    <line x1="224" y1="84" x2="374" y2="84" class="svg-rule"/>
 
-                    <!-- Right data & UI -->
-                    <rect x="426" y="52" width="156" height="68" rx="2" class="svg-box"/>
-                    <text x="438" y="76" class="svg-label">PostgreSQL</text>
-                    <text x="438" y="94" class="svg-sub">Alembic migrations</text>
-                    <text x="438" y="110" class="svg-sub">Structured EPC state</text>
+                    <rect x="224" y="94" width="150" height="32" rx="2" class="svg-box"/>
+                    <text x="234" y="114" class="svg-label">Delay &amp; Risk Engine</text>
 
-                    <rect x="426" y="136" width="156" height="68" rx="2" class="svg-box-accent-fill"/>
-                    <text x="438" y="160" class="svg-label-accent">Next.js + TS UI</text>
-                    <text x="438" y="178" class="svg-label">Tailwind workspace</text>
-                    <text x="438" y="194" class="svg-sub">Role-scoped views</text>
+                    <rect x="224" y="134" width="150" height="32" rx="2" class="svg-box"/>
+                    <text x="234" y="154" class="svg-label">Document Intelligence</text>
 
-                    <!-- Connectors -->
-                    <line x1="174" y1="74" x2="210" y2="74" class="svg-line"/>
-                    <line x1="174" y1="128" x2="210" y2="128" class="svg-line"/>
-                    <line x1="174" y1="182" x2="210" y2="182" class="svg-line"/>
-                    <line x1="386" y1="86" x2="426" y2="86" class="svg-line"/>
-                    <line x1="386" y1="170" x2="426" y2="170" class="svg-line-accent"/>
+                    <rect x="224" y="174" width="150" height="28" rx="2" class="svg-box-accent-fill"/>
+                    <text x="234" y="192" class="svg-label-accent">RAG Retrieval &amp; Chat</text>
+
+                    <!-- Right Data & UI -->
+                    <rect x="426" y="54" width="156" height="72" rx="2" class="svg-box"/>
+                    <text x="438" y="78" class="svg-label">PostgreSQL</text>
+                    <text x="438" y="96" class="svg-sub">Alembic migrations</text>
+                    <text x="438" y="113" class="svg-sub">Deterministic EPC state</text>
+
+                    <rect x="426" y="140" width="156" height="72" rx="2" class="svg-box-accent-fill"/>
+                    <text x="438" y="164" class="svg-label-accent">Next.js + TS UI</text>
+                    <text x="438" y="182" class="svg-label">Tailwind workspace</text>
+                    <text x="438" y="199" class="svg-sub">Role-scoped dashboards</text>
+
+                    <!-- Directed connectors -->
+                    <line x1="172" y1="77" x2="208" y2="77" class="svg-line" marker-end="url(#arrow-ic-slate)"/>
+                    <line x1="172" y1="133" x2="208" y2="133" class="svg-line" marker-end="url(#arrow-ic-slate)"/>
+                    <line x1="172" y1="189" x2="208" y2="189" class="svg-line" marker-end="url(#arrow-ic-slate)"/>
+                    <line x1="386" y1="90" x2="422" y2="90" class="svg-line" marker-end="url(#arrow-ic-slate)"/>
+                    <line x1="386" y1="176" x2="422" y2="176" class="svg-line-accent" marker-end="url(#arrow-ic-accent)"/>
                   </svg>
-                  <figcaption>Architecture: RBAC/JWT-gated FastAPI services uniting structured EPC state in PostgreSQL with document RAG.</figcaption>
+                  <figcaption>Architecture: RBAC/JWT-gated FastAPI services uniting structured EPC schedules in PostgreSQL with document RAG.</figcaption>
                 </figure>
 
-                <figure class="shot-frame" data-shot-slot>
+                <figure class="shot-frame has-shot" data-shot-slot>
                   <img
                     class="shot-img"
-                    data-src="assets/projects/intelliconstruct.png"
+                    src="assets/projects/intelliconstruct.jpg"
                     alt="Screenshot of the IntelliConstruct AI EPC workspace"
-                    width="1600"
-                    height="1000"
+                    width="1877"
+                    height="901"
+                    loading="lazy"
                   >
                   <div class="shot-fallback">
                     <span class="shot-fallback-title">Screenshot slot — IntelliConstruct AI</span>
-                    <span class="shot-fallback-path">Add PNG at <code>assets/projects/intelliconstruct.png</code></span>
+                    <span class="shot-fallback-path">Add image at <code>assets/projects/intelliconstruct.jpg</code></span>
                   </div>
                 </figure>
               </div>
@@ -547,77 +661,99 @@
                 <div class="case-section">
                   <h4>The problem</h4>
                   <p>
-                    Volatile crop prices make selling decisions difficult for farmers when estimates ignore either recurring harvest seasonality or sudden short-term market movements.
+                    Crop price swings leave farmers guessing when to sell if forecasts miss either recurring harvest cycles or abrupt market shifts.
                   </p>
                 </div>
 
                 <div class="case-section">
                   <h4>Key decisions and trade-offs</h4>
                   <p>
-                    Combining SARIMA with XGBoost pairs an explicit statistical seasonality model with gradient-boosted trees for non-linear patterns, keeping seasonal structure transparent rather than relying solely on a single opaque forecaster.
+                    Pairing SARIMA with XGBoost keeps statistical seasonality transparent while letting gradient-boosted trees capture non-linear price movements.
                   </p>
                 </div>
 
                 <div class="case-section">
-                  <h4>Concrete facts</h4>
+                  <h4>Highlights</h4>
                   <ul class="fact-bullets">
-                    <li>Built for BIOTHON 2026 in Rajkot.</li>
-                    <li>Uses a SARIMA + XGBoost forecasting workflow tailored to crop price series.</li>
+                    <li>Built and pitched at BIOTHON 2026 in Rajkot.</li>
+                    <li>Hybrid SARIMA + XGBoost pipeline tuned for mandi crop price series.</li>
                   </ul>
                 </div>
 
                 <div class="case-section">
                   <h4>Stack</h4>
-                  <p class="stack-line">Python · SARIMA · XGBoost · Time-Series Forecasting</p>
+                  <ul class="stack-tags">
+                    <li>Python</li><li>SARIMA</li><li>XGBoost</li><li>Time-Series Forecasting</li>
+                  </ul>
                 </div>
               </div>
 
               <div class="case-visuals">
                 <figure class="diagram-frame">
-                  <svg viewBox="0 0 600 208" role="img" aria-labelledby="svg-kisan-title svg-kisan-desc">
-                    <title id="svg-kisan-title">KisanMitra AI forecasting pipeline</title>
-                    <desc id="svg-kisan-desc">Historical crop price series flows through SARIMA for seasonal structure and XGBoost for non-linear adjustments before producing a combined price forecast for farmers.</desc>
-                    <rect x="0.5" y="0.5" width="599" height="207" rx="2" class="svg-canvas"/>
+                  <svg viewBox="0 0 600 228" role="img" aria-labelledby="svg-kisan-title svg-kisan-desc">
+                    <title id="svg-kisan-title">KisanMitra AI SARIMA plus XGBoost time-series forecasting visualization</title>
+                    <desc id="svg-kisan-desc">Historical crop price curve splits into SARIMA seasonal baseline wave and XGBoost non-linear shift signal, combining into a final forecast curve.</desc>
+                    <defs>
+                      <marker id="arrow-km-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1.5 L 8 5 L 0 8.5 z" class="svg-arrow-slate"/>
+                      </marker>
+                      <marker id="arrow-km-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1.5 L 8 5 L 0 8.5 z" class="svg-arrow-accent"/>
+                      </marker>
+                    </defs>
+                    <rect x="0.5" y="0.5" width="599" height="227" rx="2" class="svg-canvas"/>
                     <text x="18" y="26" class="svg-caption">HOW IT WORKS · KISANMITRA AI</text>
+                    <text x="582" y="26" text-anchor="end" class="svg-caption-muted">hybrid time-series pipeline</text>
                     <line x1="18" y1="36" x2="582" y2="36" class="svg-rule"/>
 
-                    <rect x="20" y="78" width="144" height="72" rx="2" class="svg-box"/>
-                    <text x="34" y="106" class="svg-label">Crop Price Series</text>
-                    <text x="34" y="125" class="svg-sub">Historical market</text>
-                    <text x="34" y="141" class="svg-sub">price sequences</text>
+                    <!-- Input time-series chart -->
+                    <rect x="18" y="72" width="144" height="114" rx="2" class="svg-box"/>
+                    <text x="30" y="93" class="svg-label">Crop Price Series</text>
+                    <polyline points="30,152 50,144 68,158 88,132 106,142 126,118 146,126" class="svg-spark-slate"/>
+                    <line x1="30" y1="166" x2="148" y2="166" class="svg-rule"/>
+                    <text x="30" y="179" class="svg-sub">Historical mandi series</text>
 
-                    <rect x="214" y="48" width="168" height="58" rx="2" class="svg-box"/>
-                    <text x="228" y="73" class="svg-label">SARIMA</text>
-                    <text x="228" y="91" class="svg-sub">Seasonal trend baseline</text>
+                    <!-- SARIMA seasonal wave -->
+                    <rect x="206" y="50" width="176" height="72" rx="2" class="svg-box"/>
+                    <text x="218" y="71" class="svg-label">SARIMA</text>
+                    <text x="370" y="71" text-anchor="end" class="svg-sub">Seasonality</text>
+                    <path d="M218 102 Q238 82, 258 100 T298 98 T338 96 T368 94" class="svg-spark-slate"/>
 
-                    <rect x="214" y="122" width="168" height="58" rx="2" class="svg-box"/>
-                    <text x="228" y="147" class="svg-label">XGBoost</text>
-                    <text x="228" y="165" class="svg-sub">Non-linear market shifts</text>
+                    <!-- XGBoost residual shifts -->
+                    <rect x="206" y="136" width="176" height="72" rx="2" class="svg-box"/>
+                    <text x="218" y="157" class="svg-label">XGBoost</text>
+                    <text x="370" y="157" text-anchor="end" class="svg-sub">Non-linear shifts</text>
+                    <polyline points="218,186 244,186 254,170 264,192 288,184 316,184 328,168 340,188 368,182" class="svg-spark-accent"/>
 
-                    <rect x="430" y="78" width="150" height="72" rx="2" class="svg-box-accent-fill"/>
-                    <text x="444" y="106" class="svg-label-accent">Price Forecast</text>
-                    <text x="444" y="125" class="svg-label">Crop outlook</text>
-                    <text x="444" y="141" class="svg-sub">Farmer planning</text>
+                    <!-- Combined Forecast Output Chart -->
+                    <rect x="424" y="72" width="158" height="114" rx="2" class="svg-box-accent-fill"/>
+                    <text x="436" y="93" class="svg-label-accent">Price Forecast</text>
+                    <path d="M436 154 L466 146 L496 132 L528 118 L566 104 L566 136 L528 144 L496 152 L466 160 L436 164 Z" class="svg-band-accent"/>
+                    <polyline points="436,158 466,152 496,141 528,130 566,119" class="svg-spark-accent"/>
+                    <line x1="436" y1="166" x2="566" y2="166" class="svg-rule"/>
+                    <text x="436" y="179" class="svg-label">Combined outlook</text>
 
-                    <path d="M164 106 C188 106, 188 77, 214 77" class="svg-line"/>
-                    <path d="M164 122 C188 122, 188 151, 214 151" class="svg-line"/>
-                    <path d="M382 77 C406 77, 406 106, 430 106" class="svg-line-accent"/>
-                    <path d="M382 151 C406 151, 406 122, 430 122" class="svg-line-accent"/>
+                    <!-- Connectors -->
+                    <path d="M162 118 C184 118, 184 86, 202 86" class="svg-line" marker-end="url(#arrow-km-slate)"/>
+                    <path d="M162 140 C184 140, 184 172, 202 172" class="svg-line" marker-end="url(#arrow-km-slate)"/>
+                    <path d="M382 86 C402 86, 402 118, 420 118" class="svg-line-accent" marker-end="url(#arrow-km-accent)"/>
+                    <path d="M382 172 C402 172, 402 140, 420 140" class="svg-line-accent" marker-end="url(#arrow-km-accent)"/>
                   </svg>
-                  <figcaption>Pipeline: combining SARIMA seasonal modeling with XGBoost to forecast crop prices.</figcaption>
+                  <figcaption>Pipeline: decomposing historical crop series into SARIMA seasonal baselines and XGBoost non-linear adjustments.</figcaption>
                 </figure>
 
-                <figure class="shot-frame" data-shot-slot>
+                <figure class="shot-frame has-shot" data-shot-slot>
                   <img
                     class="shot-img"
-                    data-src="assets/projects/kisanmitra.png"
+                    src="assets/projects/kisanmitra.jpg?v=2"
                     alt="Screenshot of the KisanMitra AI forecasting interface"
-                    width="1600"
-                    height="1000"
+                    width="1877"
+                    height="900"
+                    loading="lazy"
                   >
                   <div class="shot-fallback">
                     <span class="shot-fallback-title">Screenshot slot — KisanMitra AI</span>
-                    <span class="shot-fallback-path">Add PNG at <code>assets/projects/kisanmitra.png</code></span>
+                    <span class="shot-fallback-path">Add image at <code>assets/projects/kisanmitra.jpg</code></span>
                   </div>
                 </figure>
               </div>
@@ -638,7 +774,7 @@
             <div class="timeline-entries">
               <div class="timeline-item">
                 <h3>AI Future Builders Tutor</h3>
-                <p>Teaching weekly Sunday AI classes for Class 7 students (running since July 2026), building on earlier teaching experience at a coaching institute.</p>
+                <p>Weekly Sunday AI classes for Class 7 students (since July 2026), building on earlier coaching institute teaching.</p>
               </div>
             </div>
           </div>
@@ -648,11 +784,11 @@
             <div class="timeline-entries">
               <div class="timeline-item">
                 <h3>EMERGE 1.0 Pre-Incubation</h3>
-                <p>Selected for the three-month EMERGE 1.0 pre-incubation cohort by AIC-Pinnacle Entrepreneurship Forum with TruckNet AI.</p>
+                <p>Three-month pre-incubation cohort by AIC-Pinnacle Entrepreneurship Forum with TruckNet AI.</p>
               </div>
               <div class="timeline-item">
                 <h3>BIOTHON 2026 · Rajkot</h3>
-                <p>Built and pitched KisanMitra AI, applying SARIMA and XGBoost to crop price forecasting for farmers.</p>
+                <p>Built and pitched KisanMitra AI for crop price forecasting using SARIMA + XGBoost.</p>
               </div>
               <div class="timeline-item">
                 <h3>Project Expo 2026 · SDGI Global University</h3>
@@ -660,7 +796,7 @@
               </div>
               <div class="timeline-item">
                 <h3>Google Solution Challenge 2026</h3>
-                <p>Submitted a project entry to the 2026 Google Solution Challenge.</p>
+                <p>Submitted an applied AI project entry to the 2026 challenge.</p>
               </div>
             </div>
           </div>
@@ -680,7 +816,7 @@
             <div class="timeline-entries">
               <div class="timeline-item">
                 <h3>AgroIndia Game Engine</h3>
-                <p>Led a student team to build AgroIndia, an economic simulation game engine written in Java.</p>
+                <p>Led a student team building an economic simulation game engine in Java.</p>
               </div>
             </div>
           </div>
@@ -745,7 +881,7 @@
         <div class="contact-copy">
           <h2 id="contact-heading" class="section-heading">Get in touch</h2>
           <p class="contact-note">
-            For technical conversations, questions about TruckNet AI or any of the engineering case studies, or collaboration on applied AI systems, reach out directly.
+            For technical conversations, project questions, or collaboration on applied AI systems, reach out directly.
           </p>
         </div>
 
@@ -774,6 +910,6 @@
     </div>
   </footer>
 
-  <script src="script.js" defer></script>
+  <script src="script.js?v=3" defer></script>
 </body>
 </html>

@@ -1,11 +1,12 @@
 :root {
-  /* Light theme tokens (named editorial palette) */
+  /* Light editorial palette (Paper, Stone, Surface, Ink, Slate, Signal Cobalt) */
   --color-paper: #F5F4F0;
   --color-stone: #EAE7DF;
+  --color-surface: #FAF9F6;
   --color-ink: #161816;
   --color-slate: #535752;
   --color-accent: #1E4D8C;
-  --color-accent-tint: rgba(30, 77, 140, 0.08);
+  --color-accent-tint: rgba(30, 77, 140, 0.09);
   --color-rule: rgba(22, 24, 22, 0.14);
   --color-rule-strong: rgba(22, 24, 22, 0.28);
 
@@ -21,24 +22,10 @@
   --s-6: 48px;
   --s-8: 64px;
   --s-10: 80px;
-  --s-12: 96px;
 
   --gutter: 24px;
   --radius: 2px;
-  --measure: 64ch;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-paper: #111312;
-    --color-stone: #1B1E1C;
-    --color-ink: #EDEDEA;
-    --color-slate: #9EA39C;
-    --color-accent: #7AA7E8;
-    --color-accent-tint: rgba(122, 167, 232, 0.12);
-    --color-rule: rgba(237, 237, 234, 0.15);
-    --color-rule-strong: rgba(237, 237, 234, 0.30);
-  }
+  --measure: 62ch;
 }
 
 *,
@@ -48,6 +35,7 @@
 }
 
 html {
+  color-scheme: light;
   scroll-behavior: smooth;
   scroll-padding-top: 80px;
   -webkit-text-size-adjust: 100%;
@@ -168,7 +156,7 @@ button:focus-visible {
 
 /* Sections */
 .section {
-  padding-block: var(--s-8);
+  padding-block: var(--s-6);
   border-top: 1px solid var(--color-rule);
 }
 
@@ -183,7 +171,7 @@ button:focus-visible {
 
 /* Hero */
 .hero {
-  padding-block: var(--s-6) var(--s-8);
+  padding-block: var(--s-4) var(--s-6);
 }
 
 .hero-copy,
@@ -238,7 +226,7 @@ button:focus-visible {
   object-position: 50% 82%;
 }
 
-/* Subtle single hero entrance (when enabled by JS + reduced-motion safe, never hides LCP) */
+/* Subtle single hero entrance (when enabled by JS + reduced-motion safe) */
 @keyframes heroRise {
   from {
     transform: translateY(8px);
@@ -268,7 +256,7 @@ button:focus-visible {
 }
 
 .prose p {
-  margin: 0 0 var(--s-3);
+  margin: 0 0 var(--s-2);
   font-size: 1.0625rem;
 }
 
@@ -277,8 +265,8 @@ button:focus-visible {
 }
 
 .about-block {
-  margin-top: var(--s-6);
-  padding-top: var(--s-4);
+  margin-top: var(--s-4);
+  padding-top: var(--s-3);
   border-top: 1px solid var(--color-rule);
   max-width: var(--measure);
 }
@@ -296,25 +284,36 @@ button:focus-visible {
   color: var(--color-slate);
 }
 
-.principles-list {
+/* Scannable 2x2 Architectural Grid for How I work */
+.principles-grid {
   margin: 0;
-  padding-left: var(--s-3);
+  padding: 0;
+  list-style: none;
   display: grid;
+  grid-template-columns: 1fr;
   gap: var(--s-2);
 }
 
-.principles-list li {
-  padding-left: var(--s-1);
+.principles-grid li {
+  background-color: var(--color-stone);
+  border: 1px solid var(--color-rule);
+  border-top: 2px solid var(--color-accent);
+  border-radius: var(--radius);
+  padding: var(--s-2);
+  display: grid;
+  gap: 4px;
 }
 
-.principles-list li::marker {
-  color: var(--color-accent);
+.principles-grid strong {
+  font-size: 0.9375rem;
   font-weight: 600;
-  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
 }
 
-.principles-list strong {
-  font-weight: 600;
+.principles-grid span {
+  font-size: 0.9375rem;
+  color: var(--color-slate);
+  line-height: 1.45;
 }
 
 /* Sticky Facts Panel */
@@ -428,7 +427,7 @@ button:focus-visible {
   color: var(--color-accent);
   border-bottom: 1px solid currentColor;
   padding-bottom: 2px;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: opacity 0.2s ease;
 }
 
 .link-arrow:hover {
@@ -446,8 +445,39 @@ button:focus-visible {
   align-content: start;
 }
 
+/* Compact Metric Strip (Project-specific real metrics only) */
+.metric-strip {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: var(--s-2);
+  padding: var(--s-2);
+  background-color: var(--color-stone);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius);
+}
+
+.metric-strip dt {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-slate);
+  margin-bottom: 2px;
+}
+
+.metric-strip dd {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+}
+
+.metric-strip dd.metric-accent {
+  color: var(--color-accent);
+}
+
 .case-section h4 {
-  margin: 0 0 var(--s-1);
+  margin: 0 0 6px;
   font-size: 0.9375rem;
   font-weight: 600;
   color: var(--color-ink);
@@ -464,7 +494,7 @@ button:focus-visible {
   padding-left: 1.25rem;
   max-width: var(--measure);
   display: grid;
-  gap: var(--s-1);
+  gap: 6px;
   color: var(--color-slate);
 }
 
@@ -472,9 +502,24 @@ button:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
-.stack-line {
-  font-size: 0.9375rem;
-  color: var(--color-ink) !important;
+/* Hairline stack tags */
+.stack-tags {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.stack-tags li {
+  padding: 3px 10px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius);
   font-variant-numeric: tabular-nums;
 }
 
@@ -494,7 +539,7 @@ button:focus-visible {
   color: var(--color-slate);
 }
 
-/* Inline SVG Schematic Theme Styles */
+/* Inline SVG Engineering Visualizations */
 .svg-canvas {
   fill: var(--color-stone);
   stroke: var(--color-rule);
@@ -506,21 +551,27 @@ button:focus-visible {
   stroke-width: 1;
 }
 
+.svg-lane-divider {
+  stroke: var(--color-rule);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
 .svg-box {
-  fill: var(--color-paper);
+  fill: var(--color-surface);
   stroke: var(--color-rule-strong);
   stroke-width: 1;
 }
 
 .svg-box-muted {
-  fill: var(--color-paper);
+  fill: var(--color-surface);
   stroke: var(--color-rule);
   stroke-width: 1;
   stroke-dasharray: 4 3;
 }
 
 .svg-box-accent {
-  fill: var(--color-paper);
+  fill: var(--color-surface);
   stroke: var(--color-accent);
   stroke-width: 1.5;
 }
@@ -548,6 +599,66 @@ button:focus-visible {
   fill: none;
   stroke: var(--color-accent);
   stroke-width: 1.75;
+}
+
+.svg-arrow-slate {
+  fill: var(--color-slate);
+}
+
+.svg-arrow-accent {
+  fill: var(--color-accent);
+}
+
+.svg-dot-accent {
+  fill: var(--color-accent);
+}
+
+.svg-dot-ink {
+  fill: var(--color-ink);
+}
+
+.svg-bar-track {
+  fill: var(--color-stone);
+}
+
+.svg-bar-muted {
+  fill: var(--color-slate);
+  opacity: 0.45;
+}
+
+.svg-bar-accent {
+  fill: var(--color-accent);
+}
+
+.svg-icon-stroke {
+  stroke: var(--color-slate);
+  stroke-width: 1.3;
+}
+
+.svg-icon-accent {
+  stroke: var(--color-accent);
+  stroke-width: 1.5;
+}
+
+.svg-spark-slate {
+  fill: none;
+  stroke: var(--color-slate);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.svg-spark-accent {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.svg-band-accent {
+  fill: var(--color-accent-tint);
+  stroke: none;
 }
 
 .svg-caption {
@@ -583,7 +694,7 @@ button:focus-visible {
   fill: var(--color-slate);
   font-family: var(--font-body);
   font-size: 12.5px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .svg-sub {
@@ -603,22 +714,10 @@ button:focus-visible {
   overflow: hidden;
 }
 
-.shot-frame.has-shot {
-  aspect-ratio: 16 / 10;
-}
-
 .shot-img {
-  position: absolute;
-  inset: 0;
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity 0.25s ease;
-}
-
-.shot-frame.has-shot .shot-img {
-  opacity: 1;
+  height: auto;
 }
 
 .shot-frame:not(.has-shot) .shot-img {
@@ -662,7 +761,7 @@ button:focus-visible {
 }
 
 .timeline-row {
-  padding-block: var(--s-4);
+  padding-block: var(--s-3);
   border-top: 1px solid var(--color-rule);
 }
 
@@ -682,12 +781,12 @@ button:focus-visible {
 .timeline-entries {
   grid-column: 1 / -1;
   display: grid;
-  gap: var(--s-3);
+  gap: var(--s-2);
 }
 
 .timeline-item h3 {
-  margin: 0 0 4px;
-  font-size: 1.125rem;
+  margin: 0 0 2px;
+  font-size: 1.0625rem;
   font-weight: 600;
 }
 
@@ -833,6 +932,10 @@ button:focus-visible {
     grid-column: 8 / 13;
     align-self: start;
     margin-top: var(--s-1);
+  }
+
+  .principles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .timeline-year {

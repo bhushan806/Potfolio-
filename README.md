@@ -9,7 +9,7 @@ Static personal site for Bhushan Patil (AI engineer and builder, founder of Truc
 - `script.js` — Subtle reduced-motion-safe hero entrance, screenshot slot fallback handling, and active nav section state
 - `assets/profile-speaking.jpg` — Hero portrait photo
 - `assets/favicon.svg` — Site icon
-- `assets/projects/` — Directory for real project screenshots (`trucknet.png`, `fieldpulse.png`, `intelliconstruct.png`, `kisanmitra.png`)
+- `assets/projects/` — Project screenshots (`trucknet.jpg`, `fieldpulse.jpg`, `intelliconstruct.jpg`, `kisanmitra.jpg`)
 
 ## Local Preview
 
@@ -27,13 +27,13 @@ All copy lives directly in `index.html`. Edit sections semantically (`#about`, `
 
 ## Swapping Project Screenshots & CV
 
-Save landscape PNG screenshots (16:10 aspect ratio recommended, e.g. `1600×1000`) inside `assets/projects/` with these filenames:
+Replace any of the project screenshot images inside `assets/projects/` keeping the same filenames:
 
-- `assets/projects/trucknet.png`
-- `assets/projects/fieldpulse.png`
-- `assets/projects/intelliconstruct.png`
-- `assets/projects/kisanmitra.png`
+- `assets/projects/trucknet.jpg`
+- `assets/projects/fieldpulse.jpg`
+- `assets/projects/intelliconstruct.jpg`
+- `assets/projects/kisanmitra.jpg`
 
-Then add each added filename (for example `"trucknet.png"`) to `assets/projects/manifest.json`. Keeping unpopulated slots out of `manifest.json` prevents 404 console errors while preserving clean fallback frames until your screenshots are ready.
+If a screenshot file is ever removed or missing, the slot automatically falls back to a clean placeholder frame.
 
 To activate the quiet CV link in the footer, place a PDF at `assets/cv.pdf` (or remove the link in `<footer>` in `index.html` if not needed).
